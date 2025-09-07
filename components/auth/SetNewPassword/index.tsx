@@ -57,8 +57,7 @@ function SetNewPassword({ ForGetPasswordEmail, ForGetPasswordOtp }: Props) {
       await resetPassword({
         email: ForGetPasswordEmail,
         otp: ForGetPasswordOtp,
-        password: data.password,
-        new_password: data.confirm_password,
+        newPassword: data.password,
       }).unwrap();
       deleteCookie(FORGOT_PASSWORD_EMAIL_COOKIE);
       deleteCookie(FORGOT_PASSWORD_OTP_COOKIE);

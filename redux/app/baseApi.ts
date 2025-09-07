@@ -5,19 +5,18 @@ import {
 } from "@reduxjs/toolkit/query/react";
 import { RootState } from "./store";
 import { toast } from "sonner";
-import { getCookie } from "cookies-next";
 import { API_URL } from "@/constants";
 
 // Define error response type
 export interface ErrorResponse {
-  errors: string[] | string;
+  error: string[] | string;
   status: number;
 }
 
 // Define success response type with a dynamic DT
 export interface SuccessResponse<DataType = any> {
   data: DataType;
-  msg: string;
+  message: string;
   status: number;
 }
 
@@ -31,7 +30,7 @@ const getRequestMethod = (args: any): string => {
 const baseQuery = fetchBaseQuery({
   baseUrl: API_URL,
   prepareHeaders: (headers, { getState }) => {
-    const token = (getState() as RootState).auth.token;
+    const token = (getState() as RootState).auth.tokens?.accessToken;
     // const language = getCookie(NEXT_LOCALE) as Locale;
 
     // headers.set("accept-language", language);
@@ -53,13 +52,12 @@ const baseQueryWithInterceptor: typeof baseQuery = async (
     const error = result.error as FetchBaseQueryError;
     if (typeof error.data === "object" && error.data !== null) {
       const errorResponse = error.data as ErrorResponse;
-
       // Show error toast only if it's not a GET request
       if (method !== "GET") {
-        if (typeof errorResponse.errors === "string") {
-          toast.error(errorResponse.errors || "Something went wrong");
+        if (typeof errorResponse.error === "string") {
+          toast.error(errorResponse.error || "Something went wrong");
         } else {
-          errorResponse.errors?.forEach((err) =>
+          errorResponse.error?.forEach((err) =>
             toast.error(err || "Something went wrong")
           );
         }
@@ -67,24 +65,12 @@ const baseQueryWithInterceptor: typeof baseQuery = async (
     }
   } else if (result.data) {
     const successResponse = result.data as SuccessResponse;
-
-    // ✅ Detect createMessage (skip toast + skip returning data)
-    const url = typeof args === "string" ? args : args.url;
-    const isCreateMessage =
-      url?.includes("tickets") &&
-      url?.includes("messages") &&
-      method === "POST";
-
-    if (isCreateMessage) {
-      return { data: null }; // silence this request
-    }
-
     // ✅ Show success toast only for mutations
     if (method !== "GET") {
       if (typeof successResponse.data === "string") {
         toast.success(successResponse.data || "Success");
       } else {
-        toast.success(successResponse.msg || "Success");
+        toast.success(successResponse.message || "Success");
       }
     }
   }

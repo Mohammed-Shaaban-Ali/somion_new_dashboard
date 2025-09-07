@@ -5,19 +5,35 @@ export interface LoginDTO {
 
 export interface IUser {
   id: number;
-  username: string;
   email: string;
-  phone: string;
-  name: string;
-  image?: string;
-  first_name: string;
-  last_name: string;
-  lang: string;
+  firstName: string;
+  lastName: string;
+  avatar: string;
+  isActive: boolean;
+  isEmailVerified: boolean;
+  managerId: number;
+  createdAt: string; // ISO date string
+  updatedAt: string; // ISO date string
+  profile: {
+    id: number;
+    jobTitle: string;
+    department: string;
+    about: string;
+    language: string;
+    timeZone: string;
+    weekStartDay: string;
+    dateFormat: string;
+    timeFormat: string;
+    flyoutToastMessage: boolean;
+    timezoneChangeNotification: boolean;
+    createdAt: string;
+    updatedAt: string;
+  };
 }
 
 export interface IAuthState {
-  user: IUser | null;
-  token: string | null;
+  user: IUser;
+  tokens: { accessToken: string; refreshToken: string };
 }
 
 export interface GetOtpDTO {
@@ -32,6 +48,5 @@ export interface VerifyOtpDTO {
 export interface ResetPasswordDTO {
   email: string;
   otp: string;
-  password: string;
-  new_password: string;
+  newPassword: string;
 }

@@ -13,7 +13,7 @@ const authApi = baseApi.injectEndpoints({
     // Login Endpoint
     login: builder.mutation<SuccessResponse<IAuthState>, LoginDTO>({
       query: (data) => ({
-        url: "/admin/login",
+        url: "/auth/login",
         method: "POST",
         body: data,
       }),
@@ -33,7 +33,7 @@ const authApi = baseApi.injectEndpoints({
     // Request OTP for login/verification
     requestOtp: builder.mutation<SuccessResponse<IAuthState>, GetOtpDTO>({
       query: (data) => ({
-        url: "/get-otp",
+        url: "/auth/forgot-password",
         method: "POST",
         body: data,
       }),
@@ -42,7 +42,7 @@ const authApi = baseApi.injectEndpoints({
     // Verify OTP and login/register user
     verifyOtp: builder.mutation<SuccessResponse<IAuthState>, VerifyOtpDTO>({
       query: (data) => ({
-        url: "/verify-otp",
+        url: "/auth/verify-otp",
         method: "POST",
         body: data,
       }),
@@ -54,9 +54,16 @@ const authApi = baseApi.injectEndpoints({
       ResetPasswordDTO
     >({
       query: (data) => ({
-        url: "/reset-password",
+        url: "/auth/reset-password",
         method: "POST",
         body: data,
+      }),
+    }),
+    // logout user
+    logoutUser: builder.mutation<SuccessResponse<IAuthState>, void>({
+      query: () => ({
+        url: "/auth/logout",
+        method: "POST",
       }),
     }),
   }),
@@ -67,4 +74,5 @@ export const {
   useRequestOtpMutation,
   useVerifyOtpMutation,
   useResetPasswordMutation,
+  useLogoutUserMutation,
 } = authApi;
